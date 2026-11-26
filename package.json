@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "sync-snapshot": "node scripts/sync-snapshot.mjs",
+    "build": "node scripts/sync-snapshot.mjs && tsc && vite build",
     "preview": "vite preview"
   },
   "devDependencies": {

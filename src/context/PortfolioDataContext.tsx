@@ -18,6 +18,7 @@ import {
   fetchRepoReadme,
   getLatestRateLimit,
   GitHubApiError,
+  isUsingApiProxy,
 } from '../services/github';
 import type {
   EnrichedRepo,
@@ -100,8 +101,14 @@ export function PortfolioDataProvider({ children }: { children: ReactNode }) {
 
         const results = await Promise.all(
           batch.map(async (repo) => {
+            const currentLimit = getLatestRateLimit();
+            const canFetchLanguages =
+              isUsingApiProxy() || !currentLimit || currentLimit.remaining > 25;
+
             const [languages, readme] = await Promise.all([
-              fetchRepoLanguages(repo.owner.login, repo.name, forceRefresh),
+              canFetchLanguages
+                ? fetchRepoLanguages(repo.owner.login, repo.name, forceRefresh)
+                : Promise.resolve({}),
               fetchRepoReadme(repo.owner.login, repo.name, repo.default_branch, {
                 preferRaw: true,
                 forceRefresh,

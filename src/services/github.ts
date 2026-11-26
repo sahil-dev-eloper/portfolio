@@ -1,4 +1,9 @@
 import { portfolioConfig } from '../config/portfolio.config';
+import {
+  githubFallbackProfile,
+  githubFallbackRepos,
+  githubFallbackSyncedAt,
+} from '../data/github-fallback';
 import type {
   GitHubLanguages,
   GitHubRepo,
@@ -41,9 +46,60 @@ export class GitHubApiError extends Error {
 
 const inFlightRequests = new Map<string, Promise<unknown>>();
 let latestRateLimit: RateLimitInfo | null = null;
+let proxyDisabledForSession = false;
 
-function getApiBaseUrl(): string {
-  return portfolioConfig.githubApiProxyUrl?.replace(/\/$/, '') || 'https://api.github.com';
+function getProxyBaseUrl(): string | null {
+  if (proxyDisabledForSession) return null;
+  if (portfolioConfig.githubApiProxyUrl) {
+    return portfolioConfig.githubApiProxyUrl.replace(/\/$/, '');
+  }
+  // Automatically try same-origin /api/github proxy in production (e.g. Vercel)
+  // and fall back seamlessly to api.github.com if no serverless proxy exists.
+  if (import.meta.env?.PROD) {
+    return '/api/github';
+  }
+  return null;
+}
+
+export function isUsingApiProxy(): boolean {
+  return getProxyBaseUrl() !== null;
+}
+
+async function fetchGitHubResponse(path: string): Promise<Response> {
+  const proxyBase = getProxyBaseUrl();
+  if (proxyBase) {
+    try {
+      const proxyRes = await fetch(`${proxyBase}${path}`, {
+        headers: { Accept: 'application/vnd.github+json' },
+      });
+      const contentType = proxyRes.headers.get('content-type') || '';
+      const isJson = contentType.includes('application/json');
+
+      if (proxyRes.ok && isJson) {
+        return proxyRes;
+      }
+
+      // If proxy route doesn't exist (404/HTML SPA fallback) or failed, disable proxy & try direct GitHub API
+      if (!isJson || proxyRes.status === 404 || proxyRes.status >= 500) {
+        proxyDisabledForSession = true;
+      }
+      if (!proxyRes.ok) {
+        const directRes = await fetch(`https://api.github.com${path}`, {
+          headers: { Accept: 'application/vnd.github+json' },
+        });
+        return directRes;
+      }
+      return proxyRes;
+    } catch {
+      proxyDisabledForSession = true;
+    }
+  }
+
+  return fetch(`https://api.github.com${path}`, {
+    headers: {
+      Accept: 'application/vnd.github+json',
+    },
+  });
 }
 
 function readCache<T>(key: string): { value: T; fresh: boolean } | null {
@@ -135,13 +191,8 @@ async function fetchGitHubJson<T>(
   }
 
   return deduplicate(`json:${cacheKey}:${forceRefresh}`, async () => {
-    const url = `${getApiBaseUrl()}${path}`;
     try {
-      const response = await fetch(url, {
-        headers: {
-          Accept: 'application/vnd.github+json',
-        },
-      });
+      const response = await fetchGitHubResponse(path);
 
       const rateLimit = parseRateLimit(response.headers);
 
@@ -203,19 +254,38 @@ export async function fetchGitHubProfile(
   username: string,
   forceRefresh = false
 ): Promise<PortfolioFetchResult<GitHubUser>> {
-  const res = await fetchGitHubJson<GitHubUser>(
-    `/users/${encodeURIComponent(username)}`,
-    `profile:${username}`,
-    TTL_PROFILE_MS,
-    forceRefresh
-  );
-  return {
-    data: res.data,
-    fromCache: res.fromCache,
-    stale: res.stale,
-    rateLimit: res.rateLimit,
-    warning: res.stale ? 'Showing cached GitHub profile due to API rate limit or network issue.' : undefined,
-  };
+  try {
+    const res = await fetchGitHubJson<GitHubUser>(
+      `/users/${encodeURIComponent(username)}`,
+      `profile:${username}`,
+      TTL_PROFILE_MS,
+      forceRefresh
+    );
+    return {
+      data: res.data,
+      fromCache: res.fromCache,
+      stale: res.stale,
+      rateLimit: res.rateLimit,
+      warning: res.stale
+        ? 'Showing cached GitHub profile due to API rate limit or network issue.'
+        : undefined,
+    };
+  } catch (err) {
+    if (
+      githubFallbackProfile &&
+      githubFallbackProfile.login.toLowerCase() === username.toLowerCase()
+    ) {
+      return {
+        data: githubFallbackProfile,
+        fromCache: true,
+        stale: true,
+        rateLimit: latestRateLimit,
+        warning:
+          'GitHub API rate limit reached for your IP — displaying latest synced portfolio snapshot.',
+      };
+    }
+    throw err;
+  }
 }
 
 function hasNextPageLink(linkHeader: string | null): boolean {
@@ -246,12 +316,8 @@ export async function fetchAllPublicRepos(
 
     try {
       while (keepFetching && page <= 20) {
-        const url = `${getApiBaseUrl()}/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated&page=${page}`;
-        const response = await fetch(url, {
-          headers: {
-            Accept: 'application/vnd.github+json',
-          },
-        });
+        const path = `/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated&page=${page}`;
+        const response = await fetchGitHubResponse(path);
 
         lastRateLimit = parseRateLimit(response.headers);
 
@@ -277,6 +343,25 @@ export async function fetchAllPublicRepos(
               warning: isRateLimit
                 ? 'GitHub API rate limit reached — displaying cached repositories.'
                 : 'GitHub API unavailable — displaying cached repositories.',
+            };
+          }
+
+          if (
+            githubFallbackProfile &&
+            githubFallbackRepos.length > 0 &&
+            githubFallbackProfile.login.toLowerCase() === username.toLowerCase()
+          ) {
+            const syncLabel = githubFallbackSyncedAt
+              ? ` (synced ${new Date(githubFallbackSyncedAt).toLocaleDateString()})`
+              : '';
+            return {
+              data: githubFallbackRepos,
+              fromCache: true,
+              stale: true,
+              rateLimit: lastRateLimit,
+              warning: isRateLimit
+                ? `GitHub API rate limit reached for your IP — displaying latest synced repositories${syncLabel}.`
+                : `GitHub API temporarily unavailable — displaying latest synced repositories${syncLabel}.`,
             };
           }
 
@@ -320,6 +405,19 @@ export async function fetchAllPublicRepos(
           warning: 'Network error contacting GitHub — displaying cached repositories.',
         };
       }
+      if (
+        githubFallbackProfile &&
+        githubFallbackRepos.length > 0 &&
+        githubFallbackProfile.login.toLowerCase() === username.toLowerCase()
+      ) {
+        return {
+          data: githubFallbackRepos,
+          fromCache: true,
+          stale: true,
+          rateLimit: lastRateLimit,
+          warning: 'Unable to reach GitHub API — displaying latest synced repositories.',
+        };
+      }
       throw new GitHubApiError(
         err instanceof Error ? err.message : 'Unable to fetch repositories',
         0,
@@ -335,18 +433,35 @@ export async function fetchRepoDetail(
   repo: string,
   forceRefresh = false
 ): Promise<PortfolioFetchResult<GitHubRepo>> {
-  const res = await fetchGitHubJson<GitHubRepo>(
-    `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
-    `repo_detail:${owner}/${repo}`,
-    TTL_DETAIL_MS,
-    forceRefresh
-  );
-  return {
-    data: res.data,
-    fromCache: res.fromCache,
-    stale: res.stale,
-    rateLimit: res.rateLimit,
-  };
+  try {
+    const res = await fetchGitHubJson<GitHubRepo>(
+      `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
+      `repo_detail:${owner}/${repo}`,
+      TTL_DETAIL_MS,
+      forceRefresh
+    );
+    return {
+      data: res.data,
+      fromCache: res.fromCache,
+      stale: res.stale,
+      rateLimit: res.rateLimit,
+    };
+  } catch (err) {
+    const fallbackRepo = githubFallbackRepos.find(
+      (r) =>
+        r.owner.login.toLowerCase() === owner.toLowerCase() &&
+        r.name.toLowerCase() === repo.toLowerCase()
+    );
+    if (fallbackRepo) {
+      return {
+        data: fallbackRepo,
+        fromCache: true,
+        stale: true,
+        rateLimit: latestRateLimit,
+      };
+    }
+    throw err;
+  }
 }
 
 export async function fetchRepoLanguages(
@@ -556,12 +671,9 @@ export async function fetchRepoReadme(
     }
 
     try {
-      const url = `${getApiBaseUrl()}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/readme`;
-      const response = await fetch(url, {
-        headers: {
-          Accept: 'application/vnd.github+json',
-        },
-      });
+      const response = await fetchGitHubResponse(
+        `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/readme`
+      );
       parseRateLimit(response.headers);
 
       if (response.status === 404) {
