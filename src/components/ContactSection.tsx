@@ -42,7 +42,7 @@ export function ContactSection() {
     <section id="contact" className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet-600 dark:text-violet-400">
               Get In Touch
             </p>
@@ -54,20 +54,20 @@ export function ContactSection() {
             </p>
 
             <div className="mt-8 space-y-3">
-              <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-white p-4 dark:border-white/[0.08] dark:bg-[#111114]">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-zinc-200 bg-white p-4 dark:border-white/[0.08] dark:bg-[#111114]">
                 <a
                   href={`mailto:${portfolioConfig.email}`}
-                  className="flex items-center gap-3 text-sm font-medium text-zinc-900 hover:text-violet-600 dark:text-zinc-100 dark:hover:text-violet-400"
+                  className="flex min-w-0 items-center gap-3 text-sm font-medium text-zinc-900 hover:text-violet-600 dark:text-zinc-100 dark:hover:text-violet-400"
                 >
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400">
                     <Mail className="h-4 w-4" />
                   </span>
-                  <span>{portfolioConfig.email}</span>
+                  <span className="truncate">{portfolioConfig.email}</span>
                 </a>
                 <button
                   type="button"
                   onClick={() => void handleCopyEmail()}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs font-medium text-zinc-600 transition hover:border-violet-500/40 hover:text-violet-600 dark:border-white/[0.08] dark:text-zinc-400 dark:hover:text-violet-400"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs font-medium text-zinc-600 transition hover:border-violet-500/40 hover:text-violet-600 dark:border-white/[0.08] dark:text-zinc-400 dark:hover:text-violet-400"
                 >
                   {copiedEmail ? (
                     <>
@@ -137,10 +137,10 @@ export function ContactSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]"
+              className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]"
             >
               <h3 className="font-display text-lg font-semibold text-zinc-950 dark:text-zinc-50">
                 Send a Direct Message
@@ -230,7 +230,7 @@ export function ContactSection() {
               <div className="mt-6 flex items-center justify-end">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/20 transition hover:bg-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 dark:focus:ring-offset-[#111114]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/20 transition hover:bg-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 sm:w-auto dark:focus:ring-offset-[#111114]"
                 >
                   <Send className="h-4 w-4" />
                   Compose Email

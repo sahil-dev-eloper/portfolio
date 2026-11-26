@@ -55,11 +55,16 @@ export function MarkdownViewer({
   };
 
   return (
-    <div className="prose prose-zinc max-w-none dark:prose-invert prose-headings:font-display prose-headings:tracking-tight prose-a:text-violet-600 prose-a:no-underline hover:prose-a:underline dark:prose-a:text-violet-400 prose-pre:border prose-pre:border-zinc-200 prose-pre:bg-zinc-950 dark:prose-pre:border-white/[0.08] dark:prose-pre:bg-[#09090B] prose-code:rounded prose-code:bg-zinc-200/70 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-[0.85em] prose-code:before:content-none prose-code:after:content-none dark:prose-code:bg-white/[0.08] prose-img:rounded-xl prose-img:border prose-img:border-zinc-200/70 dark:prose-img:border-white/[0.08]">
+    <div className="prose prose-sm prose-zinc max-w-none overflow-x-hidden break-words sm:prose-base dark:prose-invert prose-headings:font-display prose-headings:tracking-tight prose-a:break-all prose-a:text-violet-600 prose-a:no-underline hover:prose-a:underline dark:prose-a:text-violet-400 prose-pre:max-w-full prose-pre:overflow-x-auto prose-pre:border prose-pre:border-zinc-200 prose-pre:bg-zinc-950 dark:prose-pre:border-white/[0.08] dark:prose-pre:bg-[#09090B] prose-code:break-words prose-code:rounded prose-code:bg-zinc-200/70 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-[0.85em] prose-code:before:content-none prose-code:after:content-none dark:prose-code:bg-white/[0.08] prose-img:rounded-xl prose-img:border prose-img:border-zinc-200/70 dark:prose-img:border-white/[0.08]">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeRaw, [rehypeSanitize, sanitizeSchema]]}
         components={{
+          table: ({ children, ...props }) => (
+            <div className="my-4 w-full overflow-x-auto">
+              <table {...props}>{children}</table>
+            </div>
+          ),
           img: ({ src, alt, ...props }) => {
             const resolvedSrc = src
               ? resolveRepoAssetUrl(src, owner, repo, defaultBranch)

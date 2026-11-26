@@ -35,11 +35,67 @@ export const githubFallbackRepos: GitHubRepo[] = [];
   writeFileSync(OUTPUT_PATH, emptyContent, 'utf8');
 }
 
+function pickProfile(p) {
+  return {
+    login: p.login,
+    name: p.name ?? null,
+    avatar_url: p.avatar_url,
+    html_url: p.html_url,
+    bio: p.bio ?? null,
+    blog: p.blog ?? null,
+    location: p.location ?? null,
+    company: p.company ?? null,
+    public_repos: p.public_repos,
+    followers: p.followers,
+    following: p.following,
+    created_at: p.created_at,
+    updated_at: p.updated_at,
+  };
+}
+
+function pickRepo(r) {
+  return {
+    id: r.id,
+    name: r.name,
+    full_name: r.full_name,
+    owner: {
+      login: r.owner.login,
+      avatar_url: r.owner.avatar_url,
+      html_url: r.owner.html_url,
+    },
+    html_url: r.html_url,
+    description: r.description ?? null,
+    fork: Boolean(r.fork),
+    archived: Boolean(r.archived),
+    disabled: Boolean(r.disabled),
+    homepage: r.homepage ?? null,
+    language: r.language ?? null,
+    stargazers_count: r.stargazers_count ?? 0,
+    watchers_count: r.watchers_count ?? 0,
+    forks_count: r.forks_count ?? 0,
+    open_issues_count: r.open_issues_count ?? 0,
+    topics: Array.isArray(r.topics) ? r.topics : [],
+    default_branch: r.default_branch || 'main',
+    created_at: r.created_at,
+    updated_at: r.updated_at,
+    pushed_at: r.pushed_at || r.updated_at,
+    size: r.size ?? 0,
+    license: r.license
+      ? {
+          key: r.license.key,
+          name: r.license.name,
+          spdx_id: r.license.spdx_id ?? null,
+        }
+      : null,
+  };
+}
+
 async function run() {
   try {
-    const { data: profile } = await fetchJson(
+    const { data: rawProfile } = await fetchJson(
       `https://api.github.com/users/${encodeURIComponent(USERNAME)}`
     );
+    const profile = pickProfile(rawProfile);
 
     const repos = [];
     let page = 1;
@@ -47,7 +103,7 @@ async function run() {
       const { data: pageRepos, headers: resHeaders } = await fetchJson(
         `https://api.github.com/users/${encodeURIComponent(USERNAME)}/repos?per_page=100&sort=updated&page=${page}`
       );
-      repos.push(...pageRepos);
+      repos.push(...pageRepos.map(pickRepo));
       const link = resHeaders.get('link') || '';
       if (/<[^>]+>;\s*rel="next"/i.test(link) || pageRepos.length === 100) {
         page += 1;

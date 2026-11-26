@@ -40,13 +40,13 @@ export function Navbar() {
         <Link
           to="/"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-50"
+          className="group flex min-w-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-50"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-violet-500/30 bg-violet-500/10 text-violet-600 transition-colors group-hover:bg-violet-500/20 dark:text-violet-400">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-violet-500/30 bg-violet-500/10 text-violet-600 transition-colors group-hover:bg-violet-500/20 dark:text-violet-400">
             <Terminal className="h-4 w-4" />
           </span>
-          <span className="font-display text-base">{portfolioConfig.name}</span>
-          <span className="hidden rounded-full border border-zinc-200 px-2 py-0.5 font-mono text-[11px] font-normal text-zinc-500 sm:inline-block dark:border-white/10 dark:text-zinc-400">
+          <span className="truncate font-display text-base">{portfolioConfig.name}</span>
+          <span className="hidden shrink-0 rounded-full border border-zinc-200 px-2 py-0.5 font-mono text-[11px] font-normal text-zinc-500 sm:inline-block dark:border-white/10 dark:text-zinc-400">
             @{portfolioConfig.githubUsername}
           </span>
         </Link>
@@ -128,11 +128,32 @@ export function Navbar() {
                 key={item.hash}
                 type="button"
                 onClick={() => handleNavClick(item.hash)}
-                className="rounded-lg px-3 py-2 text-left text-sm font-medium text-zinc-700 hover:bg-zinc-200/70 dark:text-zinc-300 dark:hover:bg-white/[0.06]"
+                className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-zinc-700 hover:bg-zinc-200/70 dark:text-zinc-300 dark:hover:bg-white/[0.06]"
               >
                 {item.label}
               </button>
             ))}
+            <div className="mt-2 flex items-center justify-between border-t border-zinc-200/80 pt-3 dark:border-white/[0.08]">
+              <a
+                href={portfolioConfig.socialLinks.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-300"
+              >
+                <GitHubIcon className="h-4 w-4" />
+                @{portfolioConfig.githubUsername}
+              </a>
+              {rateLimit && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 px-2.5 py-1 font-mono text-[11px] text-zinc-600 dark:border-white/[0.08] dark:text-zinc-400">
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      rateLimit.remaining > 10 ? 'bg-emerald-400' : 'bg-amber-400'
+                    }`}
+                  />
+                  API {rateLimit.remaining}/{rateLimit.limit}
+                </span>
+              )}
+            </div>
           </div>
         </div>
       )}

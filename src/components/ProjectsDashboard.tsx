@@ -212,7 +212,7 @@ export function ProjectsDashboard() {
         {/* Featured Spotlight */}
         {!loading && featuredRepos.length > 0 && !hasActiveFilters && (
           <div className="mt-10">
-            <div className="mb-4 flex items-center justify-between">
+            <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-zinc-950 dark:text-zinc-50">
                 <Sparkles className="h-4 w-4 text-violet-500" />
                 Featured Spotlight
@@ -239,7 +239,7 @@ export function ProjectsDashboard() {
         <div className="mt-12 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5 dark:border-white/[0.08] dark:bg-[#111114]">
           <div className="grid gap-3 md:grid-cols-12">
             {/* Search Input */}
-            <div className="relative md:col-span-5">
+            <div className="relative min-w-0 md:col-span-5">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
               <input
                 type="text"
@@ -265,7 +265,7 @@ export function ProjectsDashboard() {
             </div>
 
             {/* Language Filter */}
-            <div className="md:col-span-3">
+            <div className="min-w-0 md:col-span-3">
               <select
                 value={selectedLanguage}
                 onChange={(e) => {
@@ -285,7 +285,7 @@ export function ProjectsDashboard() {
             </div>
 
             {/* Sort Selector */}
-            <div className="md:col-span-2">
+            <div className="min-w-0 md:col-span-2">
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
@@ -299,8 +299,8 @@ export function ProjectsDashboard() {
             </div>
 
             {/* Forks Toggle */}
-            <div className="flex items-center justify-between gap-2 md:col-span-2 md:justify-end">
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-xs font-medium text-zinc-700 select-none dark:border-white/[0.08] dark:bg-[#09090B] dark:text-zinc-300">
+            <div className="flex min-w-0 items-center justify-between gap-2 md:col-span-2 md:justify-end">
+              <label className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-xs font-medium text-zinc-700 select-none md:w-auto dark:border-white/[0.08] dark:bg-[#09090B] dark:text-zinc-300">
                 <input
                   type="checkbox"
                   checked={includeForks}
@@ -316,8 +316,8 @@ export function ProjectsDashboard() {
           </div>
 
           {/* Category Filter Pills */}
-          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-zinc-200/70 pt-4 dark:border-white/[0.06]">
-            <span className="mr-1 inline-flex items-center gap-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          <div className="mt-4 flex items-center gap-2 overflow-x-auto border-t border-zinc-200/70 pt-4 pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0 dark:border-white/[0.06]">
+            <span className="mr-1 inline-flex shrink-0 items-center gap-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
               <Filter className="h-3.5 w-3.5" />
               Categories:
             </span>
@@ -328,7 +328,7 @@ export function ProjectsDashboard() {
                 setSelectedCategory('All');
                 setVisibleCount(PAGE_SIZE);
               }}
-              className={`rounded-full px-3 py-1 text-xs font-medium transition ${
+              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition ${
                 selectedCategory === 'All'
                   ? 'bg-violet-600 text-white shadow-sm shadow-violet-600/25'
                   : 'border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-violet-500/40 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-300'
@@ -350,7 +350,7 @@ export function ProjectsDashboard() {
                     setSelectedCategory(category);
                     setVisibleCount(PAGE_SIZE);
                   }}
-                  className={`rounded-full px-3 py-1 text-xs font-medium transition ${
+                  className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition ${
                     active
                       ? 'bg-violet-600 text-white shadow-sm shadow-violet-600/25'
                       : 'border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-violet-500/40 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-300'

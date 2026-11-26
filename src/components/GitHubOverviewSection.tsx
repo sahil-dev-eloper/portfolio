@@ -168,8 +168,8 @@ export function GitHubOverviewSection() {
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          <div className="rounded-2xl border border-zinc-200 bg-white p-6 lg:col-span-6 dark:border-white/[0.08] dark:bg-[#111114]">
-            <div className="flex items-center justify-between">
+          <div className="min-w-0 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6 lg:col-span-6 dark:border-white/[0.08] dark:bg-[#111114]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50">
                 Primary Programming Languages
               </h3>
@@ -198,11 +198,11 @@ export function GitHubOverviewSection() {
                   ))}
                 </div>
 
-                <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
                   {stats.topLanguages.map((lang) => (
                     <div
                       key={lang.name}
-                      className="flex items-center justify-between rounded-xl border border-zinc-200/70 bg-zinc-50/70 px-3 py-2 dark:border-white/[0.06] dark:bg-white/[0.02]"
+                      className="flex min-w-0 items-center justify-between rounded-xl border border-zinc-200/70 bg-zinc-50/70 px-2.5 py-2 sm:px-3 dark:border-white/[0.06] dark:bg-white/[0.02]"
                     >
                       <span className="flex items-center gap-2 truncate text-xs font-medium text-zinc-800 dark:text-zinc-200">
                         <span
@@ -225,8 +225,8 @@ export function GitHubOverviewSection() {
             )}
           </div>
 
-          <div className="rounded-2xl border border-zinc-200 bg-white p-6 lg:col-span-6 dark:border-white/[0.08] dark:bg-[#111114]">
-            <div className="flex items-center justify-between">
+          <div className="min-w-0 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6 lg:col-span-6 dark:border-white/[0.08] dark:bg-[#111114]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50">
                 Recent Repository Updates
               </h3>

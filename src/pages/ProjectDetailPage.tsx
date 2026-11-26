@@ -214,13 +214,13 @@ export function ProjectDetailPage() {
           Back to Projects
         </Link>
 
-        <div className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+        <div className="min-w-0 truncate font-mono text-xs text-zinc-500 dark:text-zinc-400">
           {repoData.owner.login} / {repoData.name}
         </div>
       </div>
 
       {/* Hero Header Card */}
-      <section className="mt-6 rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
+      <section className="mt-6 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
@@ -257,13 +257,13 @@ export function ProjectDetailPage() {
             </p>
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-3">
+          <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
             {liveDemoUrl && (
               <a
                 href={liveDemoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/20 transition hover:bg-violet-500"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/20 transition hover:bg-violet-500 sm:w-auto"
               >
                 <ExternalLink className="h-4 w-4" />
                 Live Demo
@@ -273,7 +273,7 @@ export function ProjectDetailPage() {
               href={repoData.html_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-zinc-50 px-4 py-2.5 text-sm font-semibold text-zinc-900 transition hover:border-violet-500/50 hover:text-violet-600 dark:border-white/[0.12] dark:bg-[#09090B] dark:text-zinc-100 dark:hover:text-violet-400"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-zinc-50 px-4 py-2.5 text-sm font-semibold text-zinc-900 transition hover:border-violet-500/50 hover:text-violet-600 sm:w-auto dark:border-white/[0.12] dark:bg-[#09090B] dark:text-zinc-100 dark:hover:text-violet-400"
             >
               <GitHubIcon className="h-4 w-4" />
               View on GitHub
@@ -377,7 +377,7 @@ export function ProjectDetailPage() {
 
       {/* Languages & Tech Tags */}
       <section className="mt-6 grid gap-6 lg:grid-cols-12">
-        <div className="rounded-2xl border border-zinc-200 bg-white p-6 lg:col-span-6 dark:border-white/[0.08] dark:bg-[#111114]">
+        <div className="min-w-0 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6 lg:col-span-6 dark:border-white/[0.08] dark:bg-[#111114]">
           <h2 className="flex items-center gap-2 font-display text-base font-semibold text-zinc-950 dark:text-zinc-50">
             <Code2 className="h-4 w-4 text-violet-500" />
             Programming Languages
@@ -429,8 +429,8 @@ export function ProjectDetailPage() {
           )}
         </div>
 
-        <div className="rounded-2xl border border-zinc-200 bg-white p-6 lg:col-span-6 dark:border-white/[0.08] dark:bg-[#111114]">
-          <div className="flex items-center justify-between">
+        <div className="min-w-0 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6 lg:col-span-6 dark:border-white/[0.08] dark:bg-[#111114]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50">
               Technology Tags &amp; Metadata
             </h2>
@@ -490,8 +490,8 @@ export function ProjectDetailPage() {
       )}
 
       {/* README Section */}
-      <section className="mt-6 rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
-        <div className="mb-6 flex items-center justify-between border-b border-zinc-200 pb-4 dark:border-white/[0.08]">
+      <section className="mt-6 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-4 dark:border-white/[0.08]">
           <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-zinc-950 dark:text-zinc-50">
             <FileText className="h-4 w-4 text-violet-500" />
             README.md

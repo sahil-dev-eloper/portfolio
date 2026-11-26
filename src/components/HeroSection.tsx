@@ -30,13 +30,13 @@ export function HeroSection() {
       <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-70" />
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-violet-600/15 blur-[120px] dark:bg-violet-600/20" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
+      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-24 lg:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-7"
+            className="min-w-0 lg:col-span-7"
           >
             {portfolioConfig.availability.enabled && (
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
@@ -64,11 +64,11 @@ export function HeroSection() {
               {portfolioConfig.shortIntro}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <button
                 type="button"
                 onClick={scrollToProjects}
-                className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:bg-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 dark:focus:ring-offset-[#09090B]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:bg-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 sm:w-auto dark:focus:ring-offset-[#09090B]"
               >
                 <FolderGit2 className="h-4 w-4" />
                 Explore Projects
@@ -79,7 +79,7 @@ export function HeroSection() {
                 href={portfolioConfig.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-900 transition hover:border-violet-500/50 hover:text-violet-600 dark:border-white/[0.12] dark:bg-[#111114] dark:text-zinc-100 dark:hover:border-violet-500/50 dark:hover:text-violet-400"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-900 transition hover:border-violet-500/50 hover:text-violet-600 sm:w-auto dark:border-white/[0.12] dark:bg-[#111114] dark:text-zinc-100 dark:hover:border-violet-500/50 dark:hover:text-violet-400"
               >
                 <Download className="h-4 w-4" />
                 Download Resume
@@ -133,41 +133,41 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="lg:col-span-5"
+            className="min-w-0 lg:col-span-5"
           >
-            <div className="rounded-2xl border border-zinc-200 bg-white/90 p-5 shadow-xl shadow-black/5 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#111114]/90 dark:shadow-black/40">
-              <div className="flex items-center justify-between border-b border-zinc-200 pb-4 dark:border-white/[0.08]">
-                <div className="flex items-center gap-3">
+            <div className="rounded-2xl border border-zinc-200 bg-white/90 p-4 shadow-xl shadow-black/5 backdrop-blur-xl sm:p-5 dark:border-white/[0.08] dark:bg-[#111114]/90 dark:shadow-black/40">
+              <div className="flex items-center justify-between gap-2 border-b border-zinc-200 pb-4 dark:border-white/[0.08]">
+                <div className="flex min-w-0 items-center gap-3">
                   {avatarUrl ? (
                     <img
                       src={avatarUrl}
                       alt={portfolioConfig.name}
-                      className="h-12 w-12 rounded-xl border border-violet-500/30 object-cover"
+                      className="h-11 w-11 shrink-0 rounded-xl border border-violet-500/30 object-cover sm:h-12 sm:w-12"
                     />
                   ) : (
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-500/15 font-display text-lg font-bold text-violet-500">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 font-display text-lg font-bold text-violet-500 sm:h-12 sm:w-12">
                       SD
                     </div>
                   )}
-                  <div>
+                  <div className="min-w-0">
                     <div className="flex items-center gap-1.5 font-semibold text-zinc-900 dark:text-zinc-50">
-                      <span>{profile?.name || portfolioConfig.name}</span>
-                      <Sparkles className="h-3.5 w-3.5 text-violet-500" />
+                      <span className="truncate">{profile?.name || portfolioConfig.name}</span>
+                      <Sparkles className="h-3.5 w-3.5 shrink-0 text-violet-500" />
                     </div>
-                    <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                    <p className="truncate font-mono text-xs text-zinc-500 dark:text-zinc-400">
                       github.com/{portfolioConfig.githubUsername}
                     </p>
                   </div>
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-500/10 px-2.5 py-1 font-mono text-[11px] font-medium text-violet-600 dark:text-violet-300">
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-violet-500/10 px-2.5 py-1 font-mono text-[11px] font-medium text-violet-600 dark:text-violet-300">
                   <GitBranch className="h-3 w-3" />
                   Live Sync
                 </span>
               </div>
 
-              <div className="mt-4 grid grid-cols-3 gap-3">
-                <div className="rounded-xl border border-zinc-200/80 bg-zinc-50 p-3 dark:border-white/[0.06] dark:bg-white/[0.02]">
+              <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
+                <div className="rounded-xl border border-zinc-200/80 bg-zinc-50 p-2.5 sm:p-3 dark:border-white/[0.06] dark:bg-white/[0.02]">
                   <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
                     Public Repos
                   </p>
@@ -175,7 +175,7 @@ export function HeroSection() {
                     {loading ? '—' : totalRepos}
                   </p>
                 </div>
-                <div className="rounded-xl border border-zinc-200/80 bg-zinc-50 p-3 dark:border-white/[0.06] dark:bg-white/[0.02]">
+                <div className="rounded-xl border border-zinc-200/80 bg-zinc-50 p-2.5 sm:p-3 dark:border-white/[0.06] dark:bg-white/[0.02]">
                   <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
                     Followers
                   </p>
@@ -183,7 +183,7 @@ export function HeroSection() {
                     {loading ? '—' : profile?.followers ?? 0}
                   </p>
                 </div>
-                <div className="rounded-xl border border-zinc-200/80 bg-zinc-50 p-3 dark:border-white/[0.06] dark:bg-white/[0.02]">
+                <div className="rounded-xl border border-zinc-200/80 bg-zinc-50 p-2.5 sm:p-3 dark:border-white/[0.06] dark:bg-white/[0.02]">
                   <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
                     Categories
                   </p>
@@ -213,13 +213,13 @@ export function HeroSection() {
                           to={`/projects/${repo.owner.login}/${repo.name}`}
                           className="group flex items-center justify-between rounded-xl border border-zinc-200/70 bg-zinc-50/70 px-3 py-2.5 transition hover:border-violet-500/40 hover:bg-violet-500/5 dark:border-white/[0.06] dark:bg-white/[0.02] dark:hover:border-violet-500/40 dark:hover:bg-violet-500/[0.06]"
                         >
-                          <div className="min-w-0">
+                          <div className="min-w-0 flex-1">
                             <p className="truncate font-mono text-xs font-semibold text-zinc-900 group-hover:text-violet-600 dark:text-zinc-100 dark:group-hover:text-violet-400">
                               {repo.name}
                             </p>
-                            <p className="mt-0.5 flex items-center gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+                            <p className="mt-0.5 flex items-center gap-2 truncate text-[11px] text-zinc-500 dark:text-zinc-400">
                               {repo.language && (
-                                <span className="inline-flex items-center gap-1">
+                                <span className="inline-flex shrink-0 items-center gap-1">
                                   <span
                                     className="h-2 w-2 rounded-full"
                                     style={{ backgroundColor: getLanguageColor(repo.language) }}
@@ -227,8 +227,8 @@ export function HeroSection() {
                                   {repo.language}
                                 </span>
                               )}
-                              <span>·</span>
-                              <span>{repo.categories[0]}</span>
+                              <span className="shrink-0">·</span>
+                              <span className="truncate">{repo.categories[0]}</span>
                             </p>
                           </div>
                           <span className="ml-3 shrink-0 font-mono text-[11px] text-zinc-400">
