@@ -5,27 +5,41 @@
 
 @layer base {
   :root {
-    --bg-primary: #fafafa;
-    --bg-secondary: #ffffff;
-    --bg-tertiary: #f4f4f5;
-    --text-primary: #09090b;
-    --text-muted: #52525b;
-    --border-subtle: rgba(9, 9, 11, 0.08);
-    --border-strong: rgba(9, 9, 11, 0.16);
-    --accent: #7c3aed;
-    --accent-secondary: #8b5cf6;
+    /* Sunlit Fantasy Village (Day Mode) */
+    --bg-primary: #4c8c33;
+    --bg-meadow-light: #63aa40;
+    --bg-meadow-deep: #3b7325;
+    --bg-parchment: #f8eed7;
+    --bg-parchment-alt: #efe0bd;
+    --bg-wood: #7a4924;
+    --bg-wood-dark: #543015;
+    --bg-stone: #64748b;
+    --text-primary: #2a1a0d;
+    --text-muted: #5c432c;
+    --border-wood: #8b5a2b;
+    --border-stone: #475569;
+    --accent-gold: #f59e0b;
+    --accent-elixir: #9333ea;
+    --accent-emerald: #16a34a;
   }
 
   .dark {
-    --bg-primary: #09090b;
-    --bg-secondary: #111114;
-    --bg-tertiary: #18181b;
-    --text-primary: #fafafa;
-    --text-muted: #a1a1aa;
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(255, 255, 255, 0.16);
-    --accent: #8b5cf6;
-    --accent-secondary: #a78bfa;
+    /* Moonlit Builder Village (Night Mode) */
+    --bg-primary: #102419;
+    --bg-meadow-light: #183625;
+    --bg-meadow-deep: #0b1911;
+    --bg-parchment: #1e1915;
+    --bg-parchment-alt: #28211b;
+    --bg-wood: #4e311a;
+    --bg-wood-dark: #331e0f;
+    --bg-stone: #334155;
+    --text-primary: #fbf3e4;
+    --text-muted: #c8b69b;
+    --border-wood: #6e4526;
+    --border-stone: #475569;
+    --accent-gold: #fbbf24;
+    --accent-elixir: #c084fc;
+    --accent-emerald: #34d399;
   }
 
   html {
@@ -43,7 +57,12 @@
   }
 
   h1, h2, h3, .font-display {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-family: 'Fredoka', 'Inter', sans-serif;
+  }
+
+  .font-clash {
+    font-family: 'Lilita One', 'Fredoka', sans-serif;
+    letter-spacing: 0.02em;
   }
 
   code, pre, .font-mono {
@@ -51,37 +70,183 @@
   }
 }
 
-/* Subtle grid backdrop */
-.bg-grid-pattern {
+/* Meadow grass terrain texture with subtle isometric tile checkers */
+.village-meadow-bg {
+  background-color: #4f9134;
   background-image:
-    linear-gradient(to right, rgba(139, 92, 246, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(139, 92, 246, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
+    radial-gradient(circle at 20% 18%, rgba(163, 230, 53, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 82% 25%, rgba(250, 204, 21, 0.14) 0%, transparent 38%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(0, 0, 0, 0.04) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(0, 0, 0, 0.04) 25%, #4b8a31 25%);
+  background-position: 0 0, 0 0, 32px 0, 32px 0, 0 0, 0 0;
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px, 64px 64px, 64px 64px;
 }
 
-.dark .bg-grid-pattern {
+.dark .village-meadow-bg {
+  background-color: #102419;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 48px 48px;
+    radial-gradient(circle at 22% 16%, rgba(52, 211, 153, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 80% 24%, rgba(168, 85, 247, 0.14) 0%, transparent 40%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.02) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.02) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(0, 0, 0, 0.14) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(0, 0, 0, 0.14) 25%, #0e2016 25%);
+  background-position: 0 0, 0 0, 32px 0, 32px 0, 0 0, 0 0;
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px, 64px 64px, 64px 64px;
+}
+
+/* Carved wooden plank bar */
+.wood-plank-bar {
+  background: linear-gradient(180deg, #985e31 0%, #7a4620 55%, #5b3113 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 224, 178, 0.28),
+    inset 0 -3px 0 rgba(35, 16, 5, 0.55),
+    0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.dark .wood-plank-bar {
+  background: linear-gradient(180deg, #5c381c 0%, #412611 55%, #2b180a 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(251, 191, 36, 0.18),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.7),
+    0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+/* Parchment & dark oak card surfaces */
+.village-panel {
+  background: linear-gradient(180deg, #fbf3df 0%, #f1e2c1 100%);
+  border: 2.5px solid #8a572c;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -4px 0 rgba(168, 125, 76, 0.28),
+    0 10px 24px -6px rgba(24, 16, 8, 0.28);
+}
+
+.dark .village-panel {
+  background: linear-gradient(180deg, #251e18 0%, #1b1612 100%);
+  border: 2.5px solid #6b4729;
+  box-shadow:
+    inset 0 1.5px 0 rgba(251, 191, 36, 0.14),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.45),
+    0 14px 30px -8px rgba(0, 0, 0, 0.65);
+}
+
+.stone-panel {
+  background: linear-gradient(180deg, #f3f0e6 0%, #e4dfd1 100%);
+  border: 2.5px solid #64748b;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -4px 0 rgba(71, 85, 105, 0.22),
+    0 10px 24px -6px rgba(15, 23, 42, 0.25);
+}
+
+.dark .stone-panel {
+  background: linear-gradient(180deg, #1e2530 0%, #151a22 100%);
+  border: 2.5px solid #475569;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.55),
+    0 14px 30px -8px rgba(0, 0, 0, 0.7);
+}
+
+/* Clash-style chunky text outline for game titles */
+.clash-title-shadow {
+  text-shadow:
+    0 2px 0 rgba(42, 22, 6, 0.55),
+    0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+.dark .clash-title-shadow {
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.9),
+    0 4px 14px rgba(0, 0, 0, 0.65);
+}
+
+/* Subtle floating / cloud / smoke keyframes */
+@keyframes villageFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes smokePuff {
+  0% {
+    opacity: 0.75;
+    transform: translateY(0px) scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) scale(1.45);
+  }
+}
+
+@keyframes flagWave {
+  0%, 100% {
+    transform: skewY(0deg) scaleX(1);
+  }
+  50% {
+    transform: skewY(-5deg) scaleX(0.92);
+  }
+}
+
+@keyframes fireflyGlow {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translate(0, 0) scale(0.8);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate(4px, -6px) scale(1.15);
+  }
+}
+
+.animate-village-float {
+  animation: villageFloat 3.6s ease-in-out infinite;
+}
+
+.animate-smoke-puff {
+  animation: smokePuff 2.8s ease-out infinite;
+}
+
+.animate-flag-wave {
+  transform-origin: left center;
+  animation: flagWave 2.4s ease-in-out infinite;
+}
+
+.animate-firefly {
+  animation: fireflyGlow 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-village-float,
+  .animate-smoke-puff,
+  .animate-flag-wave,
+  .animate-firefly {
+    animation: none !important;
+  }
 }
 
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: rgba(0, 0, 0, 0.12);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.25);
+  background: rgba(217, 119, 6, 0.55);
   border-radius: 9999px;
+  border: 2px solid transparent;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 92, 246, 0.45);
+  background: rgba(245, 158, 11, 0.85);
 }
-

@@ -1,4 +1,4 @@
-import { Code2, Mail } from 'lucide-react';
+import { Code2, Mail, Shield } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon, XIcon } from './BrandIcons';
 import { portfolioConfig } from '../config/portfolio.config';
 
@@ -6,28 +6,37 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-zinc-200/80 bg-zinc-50 py-10 dark:border-white/[0.08] dark:bg-[#09090B]">
+    <footer className="wood-plank-bar border-t-[3px] border-[#3d200a] py-9 dark:border-[#1e1005]">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6 lg:px-8">
         <div className="text-center sm:text-left">
-          <p className="font-display text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-            {portfolioConfig.name}
-          </p>
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="flex items-center justify-center gap-2 sm:justify-start">
+            <Shield className="h-4 w-4 text-amber-300" />
+            <p className="font-clash text-base tracking-wide text-amber-50">
+              {portfolioConfig.name}
+            </p>
+          </div>
+          <p className="mt-1 text-xs font-medium text-amber-100/80">
             &copy; {currentYear} {portfolioConfig.name}. Live-powered by GitHub REST API.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-zinc-600 dark:text-zinc-400">
-          <a href="/#about" className="hover:text-violet-600 dark:hover:text-violet-400">
+        <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-bold text-amber-100/90">
+          <a href="/#about" className="transition hover:text-amber-300">
             About
           </a>
-          <a href="/#overview" className="hover:text-violet-600 dark:hover:text-violet-400">
+          <a href="/#overview" className="transition hover:text-amber-300">
             Overview
           </a>
-          <a href="/#projects" className="hover:text-violet-600 dark:hover:text-violet-400">
+          <a href="/#skills" className="transition hover:text-amber-300">
+            Skills
+          </a>
+          <a href="/#projects" className="transition hover:text-amber-300">
             Projects
           </a>
-          <a href="/#contact" className="hover:text-violet-600 dark:hover:text-violet-400">
+          <a href="/#experience" className="transition hover:text-amber-300">
+            Experience
+          </a>
+          <a href="/#contact" className="transition hover:text-amber-300">
             Contact
           </a>
         </div>
@@ -38,7 +47,7 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="rounded-lg border border-zinc-200 p-2 text-zinc-600 transition hover:border-violet-500/40 hover:text-violet-600 dark:border-white/[0.08] dark:text-zinc-400 dark:hover:text-violet-400"
+            className="rounded-xl border-2 border-[#3d200a] bg-black/25 p-2 text-amber-200 transition hover:border-amber-300/60 hover:text-amber-100"
           >
             <GitHubIcon className="h-4 w-4" />
           </a>
@@ -47,7 +56,7 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="rounded-lg border border-zinc-200 p-2 text-zinc-600 transition hover:border-violet-500/40 hover:text-violet-600 dark:border-white/[0.08] dark:text-zinc-400 dark:hover:text-violet-400"
+            className="rounded-xl border-2 border-[#3d200a] bg-black/25 p-2 text-amber-200 transition hover:border-amber-300/60 hover:text-amber-100"
           >
             <LinkedInIcon className="h-4 w-4" />
           </a>
@@ -57,7 +66,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="X / Twitter"
-              className="rounded-lg border border-zinc-200 p-2 text-zinc-600 transition hover:border-violet-500/40 hover:text-violet-600 dark:border-white/[0.08] dark:text-zinc-400 dark:hover:text-violet-400"
+              className="rounded-xl border-2 border-[#3d200a] bg-black/25 p-2 text-amber-200 transition hover:border-amber-300/60 hover:text-amber-100"
             >
               <XIcon className="h-4 w-4" />
             </a>
@@ -69,7 +78,7 @@ export function Footer() {
               rel="noopener noreferrer"
               aria-label="Codolio"
               title="Codolio Profile"
-              className="rounded-lg border border-zinc-200 p-2 text-zinc-600 transition hover:border-violet-500/40 hover:text-violet-600 dark:border-white/[0.08] dark:text-zinc-400 dark:hover:text-violet-400"
+              className="rounded-xl border-2 border-[#3d200a] bg-black/25 p-2 text-amber-200 transition hover:border-amber-300/60 hover:text-amber-100"
             >
               <Code2 className="h-4 w-4" />
             </a>
@@ -77,7 +86,7 @@ export function Footer() {
           <a
             href={`mailto:${portfolioConfig.email}`}
             aria-label="Email"
-            className="rounded-lg border border-zinc-200 p-2 text-zinc-600 transition hover:border-violet-500/40 hover:text-violet-600 dark:border-white/[0.08] dark:text-zinc-400 dark:hover:text-violet-400"
+            className="rounded-xl border-2 border-[#3d200a] bg-black/25 p-2 text-amber-200 transition hover:border-amber-300/60 hover:text-amber-100"
           >
             <Mail className="h-4 w-4" />
           </a>

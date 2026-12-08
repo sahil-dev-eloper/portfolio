@@ -7,6 +7,7 @@ import { GitHubOverviewSection } from '../components/GitHubOverviewSection';
 import { HeroSection } from '../components/HeroSection';
 import { ProjectsDashboard } from '../components/ProjectsDashboard';
 import { SkillsSection } from '../components/SkillsSection';
+import { VillageDivider } from '../components/village/VillageUI';
 
 export function HomePage() {
   const location = useLocation();
@@ -26,13 +27,18 @@ export function HomePage() {
   return (
     <main>
       <HeroSection />
+      <VillageDivider />
       <AboutSection />
+      <VillageDivider />
       <GitHubOverviewSection />
+      <VillageDivider />
       <SkillsSection />
+      <VillageDivider />
       <ProjectsDashboard />
+      <VillageDivider />
       <ExperienceSection />
+      <VillageDivider />
       <ContactSection />
     </main>
   );
 }
-

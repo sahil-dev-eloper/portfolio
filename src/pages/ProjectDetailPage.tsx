@@ -21,6 +21,8 @@ import {
 } from 'lucide-react';
 import { MarkdownViewer } from '../components/MarkdownViewer';
 import { GitHubIcon } from '../components/BrandIcons';
+import { ProjectCategoryBuildingSvg } from '../components/village/VillageBuildings';
+import { getGameButtonClass } from '../components/village/VillageUI';
 import { portfolioConfig } from '../config/portfolio.config';
 import { usePortfolioData } from '../context/PortfolioDataContext';
 import { categorizeRepository, extractGroundedTechTags } from '../services/categorizer';
@@ -167,9 +169,9 @@ export function ProjectDetailPage() {
   if (loading) {
     return (
       <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="h-6 w-40 animate-pulse rounded bg-zinc-200 dark:bg-white/[0.08]" />
-        <div className="mt-6 h-48 animate-pulse rounded-2xl border border-zinc-200 bg-white dark:border-white/[0.08] dark:bg-[#111114]" />
-        <div className="mt-6 h-96 animate-pulse rounded-2xl border border-zinc-200 bg-white dark:border-white/[0.08] dark:bg-[#111114]" />
+        <div className="h-9 w-40 animate-pulse rounded-xl bg-[#f8eed7]/60 dark:bg-white/[0.08]" />
+        <div className="village-panel mt-6 h-48 animate-pulse rounded-3xl" />
+        <div className="stone-panel mt-6 h-96 animate-pulse rounded-3xl" />
       </main>
     );
   }
@@ -179,20 +181,20 @@ export function ProjectDetailPage() {
       <main className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
         <Link
           to="/#projects"
-          className="inline-flex items-center gap-2 text-sm font-medium text-violet-600 hover:underline dark:text-violet-400"
+          className={getGameButtonClass('stone', 'px-4 py-2 text-xs')}
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Projects
         </Link>
 
-        <div className="mt-8 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-6">
+        <div className="mt-8 rounded-3xl border-2 border-rose-500/50 bg-rose-100/95 p-6 shadow-lg dark:bg-rose-950/85">
           <div className="flex items-start gap-3">
-            <AlertCircle className="mt-0.5 h-5 w-5 text-rose-500" />
+            <AlertCircle className="mt-0.5 h-5 w-5 text-rose-600 dark:text-rose-400" />
             <div>
-              <h1 className="font-display text-xl font-bold text-rose-900 dark:text-rose-200">
+              <h1 className="font-display text-xl font-bold text-rose-950 dark:text-rose-100">
                 Repository Not Found or Unavailable
               </h1>
-              <p className="mt-1 text-sm text-rose-700 dark:text-rose-300">
+              <p className="mt-1 text-sm text-rose-800 dark:text-rose-200">
                 {error || `Could not load ${owner}/${repoName} from GitHub.`}
               </p>
             </div>
@@ -208,53 +210,62 @@ export function ProjectDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link
           to="/#projects"
-          className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 transition hover:border-violet-500/40 hover:text-violet-600 dark:border-white/[0.08] dark:bg-[#111114] dark:text-zinc-300 dark:hover:text-violet-400"
+          className={getGameButtonClass('stone', 'px-4 py-2 text-xs')}
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Projects
         </Link>
 
-        <div className="min-w-0 truncate font-mono text-xs text-zinc-500 dark:text-zinc-400">
+        <div className="min-w-0 truncate rounded-full border border-black/15 bg-[#f8eed7]/90 px-3 py-1 font-mono text-xs font-semibold text-[#4a2b13] dark:border-white/10 dark:bg-[#1b1612]/90 dark:text-amber-200">
           {repoData.owner.login} / {repoData.name}
         </div>
       </div>
 
       {/* Hero Header Card */}
-      <section className="mt-6 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
+      <section className="village-panel mt-6 rounded-3xl p-5 sm:p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              {categories.map((cat) => (
-                <span
-                  key={cat}
-                  className="rounded-full bg-violet-500/15 px-3 py-0.5 text-xs font-medium text-violet-700 dark:text-violet-300"
-                >
-                  {cat}
-                </span>
-              ))}
-              {repoData.archived && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-amber-700 dark:text-amber-300">
-                  <Archive className="h-3 w-3" />
-                  Archived
-                </span>
-              )}
-              {repoData.fork && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-zinc-300 bg-zinc-100 px-2.5 py-0.5 font-mono text-xs text-zinc-600 dark:border-white/[0.1] dark:bg-white/[0.05] dark:text-zinc-400">
-                  <GitFork className="h-3 w-3" />
-                  Forked Repository
-                </span>
-              )}
+          <div className="flex min-w-0 flex-1 items-start gap-4">
+            <div className="hidden h-20 w-20 shrink-0 items-center justify-center rounded-2xl border-2 border-[#7a4620]/40 bg-[#5da938]/20 p-1.5 shadow-inner sm:flex dark:border-amber-500/35 dark:bg-emerald-950/50">
+              <ProjectCategoryBuildingSvg
+                category={categories[0]}
+                className="h-16 w-16"
+              />
             </div>
 
-            <h1 className="mt-4 break-words font-display text-3xl font-extrabold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-50">
-              {repoData.name}
-            </h1>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                {categories.map((cat) => (
+                  <span
+                    key={cat}
+                    className="rounded-full border border-purple-500/35 bg-purple-500/15 px-3 py-0.5 text-xs font-bold text-purple-900 dark:text-purple-200"
+                  >
+                    {cat}
+                  </span>
+                ))}
+                {repoData.archived && (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-amber-800 dark:text-amber-300">
+                    <Archive className="h-3 w-3" />
+                    Archived
+                  </span>
+                )}
+                {repoData.fork && (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-slate-400/40 bg-slate-200/70 px-2.5 py-0.5 font-mono text-xs font-medium text-slate-700 dark:border-slate-600 dark:bg-black/30 dark:text-slate-300">
+                    <GitFork className="h-3 w-3" />
+                    Forked Repository
+                  </span>
+                )}
+              </div>
 
-            <p className="mt-3 max-w-3xl text-base leading-relaxed text-zinc-600 dark:text-zinc-300">
-              {repoData.description ||
-                readme?.summary ||
-                'No repository description was provided on GitHub. Inspect the documentation and source breakdown below.'}
-            </p>
+              <h1 className="clash-title-shadow mt-3 break-words font-clash text-3xl tracking-wide text-[#2a1a0d] sm:text-4xl dark:text-amber-50">
+                {repoData.name}
+              </h1>
+
+              <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#4a2b13] dark:text-[#e5d5bc]">
+                {repoData.description ||
+                  readme?.summary ||
+                  'No repository description was provided on GitHub. Inspect the documentation and source breakdown below.'}
+              </p>
+            </div>
           </div>
 
           <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
@@ -263,7 +274,7 @@ export function ProjectDetailPage() {
                 href={liveDemoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/20 transition hover:bg-violet-500 sm:w-auto"
+                className={getGameButtonClass('gold', 'w-full px-5 py-2.5 text-sm sm:w-auto')}
               >
                 <ExternalLink className="h-4 w-4" />
                 Live Demo
@@ -273,7 +284,7 @@ export function ProjectDetailPage() {
               href={repoData.html_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-zinc-50 px-4 py-2.5 text-sm font-semibold text-zinc-900 transition hover:border-violet-500/50 hover:text-violet-600 sm:w-auto dark:border-white/[0.12] dark:bg-[#09090B] dark:text-zinc-100 dark:hover:text-violet-400"
+              className={getGameButtonClass('wood', 'w-full px-5 py-2.5 text-sm sm:w-auto')}
             >
               <GitHubIcon className="h-4 w-4" />
               View on GitHub
@@ -282,21 +293,21 @@ export function ProjectDetailPage() {
         </div>
 
         {/* Clone Command */}
-        <div className="mt-6 flex flex-col gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-3.5 sm:flex-row sm:items-center sm:justify-between dark:border-white/[0.08] dark:bg-[#09090B]">
+        <div className="mt-6 flex flex-col gap-3 rounded-2xl border-2 border-[#8a572c]/35 bg-white/80 p-3.5 sm:flex-row sm:items-center sm:justify-between dark:border-amber-500/25 dark:bg-black/40">
           <div className="flex min-w-0 items-center gap-2.5">
-            <Terminal className="h-4 w-4 shrink-0 text-violet-500" />
-            <code className="truncate font-mono text-xs text-zinc-800 dark:text-zinc-200">
+            <Terminal className="h-4 w-4 shrink-0 text-[#92400e] dark:text-amber-400" />
+            <code className="truncate font-mono text-xs font-medium text-[#2a1a0d] dark:text-amber-100">
               {cloneCommand}
             </code>
           </div>
           <button
             type="button"
             onClick={() => void handleCopyClone()}
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:border-violet-500/40 hover:text-violet-600 dark:border-white/[0.08] dark:bg-[#111114] dark:text-zinc-300 dark:hover:text-violet-400"
+            className={getGameButtonClass('stone', 'shrink-0 px-3 py-1.5 text-xs')}
           >
             {copiedClone ? (
               <>
-                <Check className="h-3.5 w-3.5 text-emerald-500" />
+                <Check className="h-3.5 w-3.5 text-emerald-600" />
                 Copied!
               </>
             ) : (
@@ -310,63 +321,63 @@ export function ProjectDetailPage() {
 
         {/* Stats Grid */}
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3 dark:border-white/[0.06] dark:bg-white/[0.02]">
-            <p className="flex items-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-              <Star className="h-3.5 w-3.5 text-amber-400" />
+          <div className="rounded-2xl border border-[#8a572c]/30 bg-white/75 p-3 dark:border-amber-500/20 dark:bg-black/30">
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#6b4b2e] dark:text-amber-200/80">
+              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
               Stars
             </p>
-            <p className="mt-1 font-display text-lg font-bold text-zinc-950 dark:text-zinc-50">
+            <p className="mt-1 font-clash text-lg text-[#2a1a0d] dark:text-amber-50">
               {repoData.stargazers_count}
             </p>
           </div>
 
-          <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3 dark:border-white/[0.06] dark:bg-white/[0.02]">
-            <p className="flex items-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-              <GitFork className="h-3.5 w-3.5 text-emerald-500" />
+          <div className="rounded-2xl border border-[#8a572c]/30 bg-white/75 p-3 dark:border-amber-500/20 dark:bg-black/30">
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#6b4b2e] dark:text-amber-200/80">
+              <GitFork className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
               Forks
             </p>
-            <p className="mt-1 font-display text-lg font-bold text-zinc-950 dark:text-zinc-50">
+            <p className="mt-1 font-clash text-lg text-[#2a1a0d] dark:text-amber-50">
               {repoData.forks_count}
             </p>
           </div>
 
-          <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3 dark:border-white/[0.06] dark:bg-white/[0.02]">
-            <p className="flex items-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-              <Eye className="h-3.5 w-3.5 text-violet-500" />
+          <div className="rounded-2xl border border-[#8a572c]/30 bg-white/75 p-3 dark:border-amber-500/20 dark:bg-black/30">
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#6b4b2e] dark:text-amber-200/80">
+              <Eye className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
               Watchers
             </p>
-            <p className="mt-1 font-display text-lg font-bold text-zinc-950 dark:text-zinc-50">
+            <p className="mt-1 font-clash text-lg text-[#2a1a0d] dark:text-amber-50">
               {repoData.watchers_count}
             </p>
           </div>
 
-          <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3 dark:border-white/[0.06] dark:bg-white/[0.02]">
-            <p className="flex items-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-              <GitBranch className="h-3.5 w-3.5 text-violet-500" />
+          <div className="rounded-2xl border border-[#8a572c]/30 bg-white/75 p-3 dark:border-amber-500/20 dark:bg-black/30">
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#6b4b2e] dark:text-amber-200/80">
+              <GitBranch className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
               Branch
             </p>
-            <p className="mt-1 truncate font-mono text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+            <p className="mt-1 truncate font-mono text-sm font-bold text-[#2a1a0d] dark:text-amber-50">
               {repoData.default_branch}
             </p>
           </div>
 
-          <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3 dark:border-white/[0.06] dark:bg-white/[0.02]">
-            <p className="flex items-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-              <HardDrive className="h-3.5 w-3.5 text-zinc-400" />
+          <div className="rounded-2xl border border-[#8a572c]/30 bg-white/75 p-3 dark:border-amber-500/20 dark:bg-black/30">
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#6b4b2e] dark:text-amber-200/80">
+              <HardDrive className="h-3.5 w-3.5 text-slate-500" />
               Repo Size
             </p>
-            <p className="mt-1 font-mono text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+            <p className="mt-1 font-mono text-sm font-bold text-[#2a1a0d] dark:text-amber-50">
               {formatBytesCompact(repoData.size * 1024)}
             </p>
           </div>
 
-          <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3 dark:border-white/[0.06] dark:bg-white/[0.02]">
-            <p className="flex items-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-              <Calendar className="h-3.5 w-3.5 text-zinc-400" />
+          <div className="rounded-2xl border border-[#8a572c]/30 bg-white/75 p-3 dark:border-amber-500/20 dark:bg-black/30">
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#6b4b2e] dark:text-amber-200/80">
+              <Calendar className="h-3.5 w-3.5 text-slate-500" />
               Last Updated
             </p>
             <p
-              className="mt-1 font-mono text-sm font-semibold text-zinc-950 dark:text-zinc-50"
+              className="mt-1 font-mono text-sm font-bold text-[#2a1a0d] dark:text-amber-50"
               title={formatFullDate(repoData.pushed_at || repoData.updated_at)}
             >
               {formatRelativeDate(repoData.pushed_at || repoData.updated_at)}
@@ -377,18 +388,19 @@ export function ProjectDetailPage() {
 
       {/* Languages & Tech Tags */}
       <section className="mt-6 grid gap-6 lg:grid-cols-12">
-        <div className="min-w-0 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6 lg:col-span-6 dark:border-white/[0.08] dark:bg-[#111114]">
-          <h2 className="flex items-center gap-2 font-display text-base font-semibold text-zinc-950 dark:text-zinc-50">
-            <Code2 className="h-4 w-4 text-violet-500" />
+        <div className="stone-panel min-w-0 rounded-3xl p-5 sm:p-6 lg:col-span-6">
+          <h2 className="flex items-center gap-2 font-display text-base font-bold text-slate-900 dark:text-amber-50">
+            <Code2 className="h-4 w-4 text-amber-600 dark:text-amber-400" />
             Programming Languages
           </h2>
 
           {languageBreakdown.length > 0 ? (
             <>
-              <div className="mt-4 flex h-2.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-white/[0.06]">
+              <div className="mt-4 flex h-3.5 overflow-hidden rounded-full border border-slate-400/40 bg-slate-200 p-0.5 dark:border-slate-600 dark:bg-black/40">
                 {languageBreakdown.map((lang) => (
                   <div
                     key={lang.name}
+                    className="first:rounded-l-full last:rounded-r-full"
                     style={{
                       width: `${Math.max(lang.percent, 2)}%`,
                       backgroundColor: lang.color,
@@ -404,10 +416,10 @@ export function ProjectDetailPage() {
                       className="h-2.5 w-2.5 rounded-full"
                       style={{ backgroundColor: lang.color }}
                     />
-                    <span className="font-medium text-zinc-800 dark:text-zinc-200">
+                    <span className="font-semibold text-slate-800 dark:text-slate-200">
                       {lang.name}
                     </span>
-                    <span className="font-mono text-zinc-500 dark:text-zinc-400">
+                    <span className="font-mono font-semibold text-slate-600 dark:text-amber-300">
                       {lang.percent}%
                     </span>
                   </div>
@@ -415,7 +427,7 @@ export function ProjectDetailPage() {
               </div>
             </>
           ) : repoData.language ? (
-            <div className="mt-4 flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
+            <div className="mt-4 flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
               <span
                 className="h-3 w-3 rounded-full"
                 style={{ backgroundColor: getLanguageColor(repoData.language) }}
@@ -423,19 +435,19 @@ export function ProjectDetailPage() {
               <span>{repoData.language}</span>
             </div>
           ) : (
-            <p className="mt-4 text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
               No programming language bytes detected (documentation / config repository).
             </p>
           )}
         </div>
 
-        <div className="min-w-0 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6 lg:col-span-6 dark:border-white/[0.08] dark:bg-[#111114]">
+        <div className="stone-panel min-w-0 rounded-3xl p-5 sm:p-6 lg:col-span-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50">
+            <h2 className="font-display text-base font-bold text-slate-900 dark:text-amber-50">
               Technology Tags &amp; Metadata
             </h2>
             {repoData.license && (
-              <span className="inline-flex items-center gap-1 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+              <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-slate-600 dark:text-amber-300">
                 <Scale className="h-3.5 w-3.5" />
                 {repoData.license.spdx_id || repoData.license.name}
               </span>
@@ -447,14 +459,14 @@ export function ProjectDetailPage() {
               {techTags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-xs font-medium text-zinc-800 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-200"
+                  className="rounded-xl border border-slate-400/35 bg-white/80 px-2.5 py-1 font-mono text-xs font-semibold text-slate-800 dark:border-slate-600 dark:bg-black/30 dark:text-amber-100"
                 >
                   {tag}
                 </span>
               ))}
             </div>
           ) : (
-            <p className="mt-4 text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
               No explicit topics or framework tags detected in repository metadata.
             </p>
           )}
@@ -463,9 +475,9 @@ export function ProjectDetailPage() {
 
       {/* Screenshots Gallery (if available in README) */}
       {readme && readme.screenshots.length > 0 && (
-        <section className="mt-6 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-white/[0.08] dark:bg-[#111114]">
-          <h2 className="flex items-center gap-2 font-display text-base font-semibold text-zinc-950 dark:text-zinc-50">
-            <ImageIcon className="h-4 w-4 text-violet-500" />
+        <section className="stone-panel mt-6 rounded-3xl p-6">
+          <h2 className="flex items-center gap-2 font-display text-base font-bold text-slate-900 dark:text-amber-50">
+            <ImageIcon className="h-4 w-4 text-amber-600 dark:text-amber-400" />
             Project Visuals &amp; Screenshots
           </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -475,7 +487,7 @@ export function ProjectDetailPage() {
                 href={imgUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50 transition hover:border-violet-500/50 dark:border-white/[0.08] dark:bg-[#09090B]"
+                className="overflow-hidden rounded-2xl border-2 border-slate-400/35 bg-white/80 transition hover:border-amber-500 dark:border-slate-600 dark:bg-black/40"
               >
                 <img
                   src={imgUrl}
@@ -490,23 +502,23 @@ export function ProjectDetailPage() {
       )}
 
       {/* README Section */}
-      <section className="mt-6 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-4 dark:border-white/[0.08]">
-          <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-zinc-950 dark:text-zinc-50">
-            <FileText className="h-4 w-4 text-violet-500" />
+      <section className="village-panel mt-6 rounded-3xl p-5 sm:p-8">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#8a572c]/25 pb-4 dark:border-amber-500/20">
+          <h2 className="flex items-center gap-2 font-display text-lg font-bold text-[#2a1a0d] dark:text-amber-50">
+            <FileText className="h-4 w-4 text-[#92400e] dark:text-amber-400" />
             README.md
           </h2>
-          <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+          <span className="font-mono text-xs font-semibold text-[#6b4b2e] dark:text-amber-300">
             Branch: {repoData.default_branch}
           </span>
         </div>
 
         {readmeLoading ? (
           <div className="space-y-3">
-            <div className="h-6 w-1/3 animate-pulse rounded bg-zinc-200 dark:bg-white/[0.06]" />
-            <div className="h-4 w-full animate-pulse rounded bg-zinc-200 dark:bg-white/[0.06]" />
-            <div className="h-4 w-5/6 animate-pulse rounded bg-zinc-200 dark:bg-white/[0.06]" />
-            <div className="h-32 w-full animate-pulse rounded bg-zinc-200 dark:bg-white/[0.06]" />
+            <div className="h-6 w-1/3 animate-pulse rounded bg-amber-900/15 dark:bg-white/[0.08]" />
+            <div className="h-4 w-full animate-pulse rounded bg-amber-900/15 dark:bg-white/[0.08]" />
+            <div className="h-4 w-5/6 animate-pulse rounded bg-amber-900/15 dark:bg-white/[0.08]" />
+            <div className="h-32 w-full animate-pulse rounded bg-amber-900/15 dark:bg-white/[0.08]" />
           </div>
         ) : readme?.content ? (
           <MarkdownViewer
@@ -516,35 +528,43 @@ export function ProjectDetailPage() {
             defaultBranch={repoData.default_branch}
           />
         ) : (
-          <div className="rounded-xl border border-dashed border-zinc-300 bg-zinc-50/70 p-6 dark:border-white/[0.12] dark:bg-white/[0.02]">
-            <h3 className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-100">
+          <div className="rounded-2xl border-2 border-dashed border-[#8a572c]/40 bg-white/65 p-6 dark:border-amber-500/30 dark:bg-black/25">
+            <h3 className="font-display text-base font-bold text-[#2a1a0d] dark:text-amber-50">
               No README.md Found in Repository
             </h3>
-            <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+            <p className="mt-2 text-sm text-[#5c432c] dark:text-[#d6c5ad]">
               This repository does not currently include a README file. Here is the verified GitHub metadata summary instead:
             </p>
             <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-xs text-zinc-500">Full Repository</dt>
-                <dd className="font-mono text-zinc-900 dark:text-zinc-100">
+                <dt className="text-xs font-semibold text-[#6b4b2e] dark:text-amber-300/80">
+                  Full Repository
+                </dt>
+                <dd className="font-mono font-semibold text-[#2a1a0d] dark:text-amber-50">
                   {repoData.full_name}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-zinc-500">Created On</dt>
-                <dd className="font-mono text-zinc-900 dark:text-zinc-100">
+                <dt className="text-xs font-semibold text-[#6b4b2e] dark:text-amber-300/80">
+                  Created On
+                </dt>
+                <dd className="font-mono font-semibold text-[#2a1a0d] dark:text-amber-50">
                   {formatFullDate(repoData.created_at)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-zinc-500">Last Pushed</dt>
-                <dd className="font-mono text-zinc-900 dark:text-zinc-100">
+                <dt className="text-xs font-semibold text-[#6b4b2e] dark:text-amber-300/80">
+                  Last Pushed
+                </dt>
+                <dd className="font-mono font-semibold text-[#2a1a0d] dark:text-amber-50">
                   {formatFullDate(repoData.pushed_at || repoData.updated_at)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-zinc-500">Open Issues</dt>
-                <dd className="font-mono text-zinc-900 dark:text-zinc-100">
+                <dt className="text-xs font-semibold text-[#6b4b2e] dark:text-amber-300/80">
+                  Open Issues
+                </dt>
+                <dd className="font-mono font-semibold text-[#2a1a0d] dark:text-amber-50">
                   {repoData.open_issues_count}
                 </dd>
               </div>

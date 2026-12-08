@@ -1,52 +1,101 @@
+import { FlaskConical, Swords } from 'lucide-react';
 import { portfolioConfig } from '../config/portfolio.config';
+import { BarracksSvg, LaboratorySvg } from './village/VillageBuildings';
+import { VillageSectionHeader } from './village/VillageUI';
 
 export function SkillsSection() {
   return (
-    <section
-      id="skills"
-      className="border-b border-zinc-200/80 py-16 sm:py-20 dark:border-white/[0.08]"
-    >
+    <section id="skills" className="py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet-600 dark:text-violet-400">
-            Technical Stack
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-50">
-            Skills &amp; Technologies
-          </h2>
-          <p className="mt-3 text-sm text-zinc-600 sm:text-base dark:text-zinc-400">
-            Curated core competencies across full-stack engineering, AI/LLM systems, and cloud tooling.
-          </p>
-        </div>
+        <VillageSectionHeader
+          buildingName="Barracks & Laboratory"
+          badge="Troops & Spells"
+          title="Skills & Technologies"
+          description="Curated core competencies trained in the Barracks (full-stack & systems) and brewed in the Arcane Laboratory (AI & LLM engineering)."
+          icon={<Swords className="h-3.5 w-3.5 text-amber-300" />}
+        />
 
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {portfolioConfig.skills.map((group) => (
-            <div
-              key={group.title}
-              className="rounded-2xl border border-zinc-200 bg-white p-6 transition hover:border-violet-500/40 dark:border-white/[0.08] dark:bg-[#111114]"
-            >
-              <h3 className="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50">
-                {group.title}
-              </h3>
-              <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                {group.description}
-              </p>
+          {portfolioConfig.skills.map((group) => {
+            const isAiLab =
+              group.title.toLowerCase().includes('ai') ||
+              group.title.toLowerCase().includes('llm');
 
-              <div className="mt-4 flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-lg border border-zinc-200/90 bg-zinc-50 px-2.5 py-1 font-mono text-xs font-medium text-zinc-800 transition hover:border-violet-500/40 hover:text-violet-600 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-200 dark:hover:border-violet-500/40 dark:hover:text-violet-300"
-                  >
-                    {skill}
-                  </span>
-                ))}
+            return (
+              <div
+                key={group.title}
+                className={`relative overflow-hidden rounded-3xl p-6 transition duration-200 hover:-translate-y-1 ${
+                  isAiLab
+                    ? 'stone-panel border-purple-500/60 dark:border-purple-500/50'
+                    : 'village-panel'
+                }`}
+              >
+                <div
+                  className={`absolute inset-x-0 top-0 h-1.5 ${
+                    isAiLab
+                      ? 'bg-gradient-to-r from-fuchsia-500 via-purple-500 to-indigo-500'
+                      : 'bg-gradient-to-r from-amber-400 via-orange-500 to-amber-600'
+                  }`}
+                />
+
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
+                        isAiLab
+                          ? 'bg-purple-500/15 text-purple-800 dark:text-purple-300'
+                          : 'bg-amber-500/20 text-[#78350f] dark:text-amber-300'
+                      }`}
+                    >
+                      {isAiLab ? (
+                        <>
+                          <FlaskConical className="h-3 w-3" />
+                          Laboratory
+                        </>
+                      ) : (
+                        <>
+                          <Swords className="h-3 w-3" />
+                          Barracks
+                        </>
+                      )}
+                    </span>
+
+                    <h3 className="mt-2 font-display text-lg font-bold text-[#2a1a0d] dark:text-amber-50">
+                      {group.title}
+                    </h3>
+                    <p className="mt-0.5 text-xs font-medium text-[#6b4b2e] dark:text-[#bfa888]">
+                      {group.description}
+                    </p>
+                  </div>
+
+                  <div className="shrink-0">
+                    {isAiLab ? (
+                      <LaboratorySvg className="h-14 w-14" />
+                    ) : (
+                      <BarracksSvg className="h-14 w-14" />
+                    )}
+                  </div>
+                </div>
+
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className={`rounded-xl border px-2.5 py-1 font-mono text-xs font-semibold shadow-xs transition ${
+                        isAiLab
+                          ? 'border-purple-500/35 bg-purple-50/90 text-purple-950 hover:border-purple-500 dark:border-purple-400/30 dark:bg-purple-950/40 dark:text-purple-100'
+                          : 'border-[#8a572c]/35 bg-white/80 text-[#3b2311] hover:border-amber-500 hover:bg-amber-50 dark:border-amber-500/25 dark:bg-black/30 dark:text-amber-100 dark:hover:border-amber-400'
+                      }`}
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
-

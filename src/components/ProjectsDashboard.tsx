@@ -3,6 +3,7 @@ import {
   AlertCircle,
   Filter,
   FolderOpen,
+  Hammer,
   RefreshCw,
   Search,
   Sparkles,
@@ -13,6 +14,7 @@ import { usePortfolioData } from '../context/PortfolioDataContext';
 import { ALL_CATEGORIES, type ProjectCategory } from '../types/github';
 import { formatResetCountdown } from '../utils/format';
 import { ProjectCard } from './ProjectCard';
+import { getGameButtonClass, VillageSectionHeader } from './village/VillageUI';
 
 type SortOption = 'updated' | 'stars' | 'name';
 
@@ -31,12 +33,10 @@ export function ProjectsDashboard() {
   const [showAll, setShowAll] = useState<boolean>(false);
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
-  // Base pool respecting fork toggle
   const baseRepos = useMemo(() => {
     return repos.filter((r) => (includeForks ? true : !r.fork));
   }, [repos, includeForks]);
 
-  // Featured repositories spotlight (affecting presentation only, never excluding from main list)
   const featuredRepos = useMemo(() => {
     const order = new Map(
       portfolioConfig.githubSettings.featuredRepos.map((name, idx) => [
@@ -55,7 +55,6 @@ export function ProjectsDashboard() {
     return baseRepos.slice(0, 3);
   }, [repos, baseRepos]);
 
-  // Available languages across fetched repos
   const availableLanguages = useMemo(() => {
     const counts = new Map<string, number>();
     for (const repo of baseRepos) {
@@ -68,7 +67,6 @@ export function ProjectsDashboard() {
       .map(([lang, count]) => ({ lang, count }));
   }, [baseRepos]);
 
-  // Category counts for intelligent filter pills
   const categoryCounts = useMemo(() => {
     const counts = new Map<ProjectCategory, number>();
     for (const cat of ALL_CATEGORIES) counts.set(cat, 0);
@@ -150,47 +148,36 @@ export function ProjectsDashboard() {
   };
 
   return (
-    <section
-      id="projects"
-      className="border-b border-zinc-200/80 py-16 sm:py-20 dark:border-white/[0.08]"
-    >
+    <section id="projects" className="py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet-600 dark:text-violet-400">
-              Dynamic Repository Explorer
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-50">
-              Projects &amp; Public Repositories
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-zinc-600 sm:text-base dark:text-zinc-400">
-              Every public repository is fetched live from GitHub, categorized dynamically, and inspectable with full README documentation.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 self-start sm:self-auto">
-            {enriching && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 font-mono text-[11px] text-violet-600 dark:text-violet-300">
-                <RefreshCw className="h-3 w-3 animate-spin" />
+        <VillageSectionHeader
+          buildingName="Builder's Hut"
+          badge="Dynamic Repository Explorer"
+          title="Projects & Public Repositories"
+          description="Every public repository is fetched live from GitHub, categorized dynamically into village structures, and inspectable with full README documentation."
+          icon={<Hammer className="h-3.5 w-3.5 text-amber-300" />}
+          rightSlot={
+            enriching ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-amber-500/50 bg-[#f8eed7] px-3 py-1.5 font-mono text-[11px] font-bold text-[#78350f] shadow dark:bg-[#1b1612] dark:text-amber-300">
+                <RefreshCw className="h-3.5 w-3.5 animate-spin" />
                 Enriching READMEs &amp; stacks
               </span>
-            )}
-          </div>
-        </div>
+            ) : undefined
+          }
+        />
 
         {/* Error / Rate Limit State */}
         {error && repos.length === 0 && !loading && (
-          <div className="mt-8 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-6">
+          <div className="mt-8 rounded-3xl border-2 border-rose-500/50 bg-rose-100/95 p-6 shadow-lg dark:bg-rose-950/85">
             <div className="flex items-start gap-3">
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-500" />
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" />
               <div className="flex-1">
-                <h3 className="font-display text-base font-semibold text-rose-900 dark:text-rose-200">
+                <h3 className="font-display text-base font-bold text-rose-950 dark:text-rose-100">
                   {error.isRateLimit
                     ? 'GitHub API Rate Limit Reached'
                     : 'Failed to Load Public Repositories'}
                 </h3>
-                <p className="mt-1 text-sm text-rose-700 dark:text-rose-300">
+                <p className="mt-1 text-sm text-rose-800 dark:text-rose-200">
                   {error.message}
                   {error.isRateLimit && rateLimit?.resetAt
                     ? ` Rate limit resets in ~${formatResetCountdown(rateLimit.resetAt)}.`
@@ -199,7 +186,7 @@ export function ProjectsDashboard() {
                 <button
                   type="button"
                   onClick={() => void refresh()}
-                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-rose-500"
+                  className={getGameButtonClass('gold', 'mt-4 px-4 py-2 text-xs')}
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   Retry Sync
@@ -213,11 +200,11 @@ export function ProjectsDashboard() {
         {!loading && featuredRepos.length > 0 && !hasActiveFilters && (
           <div className="mt-10">
             <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-              <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-zinc-950 dark:text-zinc-50">
-                <Sparkles className="h-4 w-4 text-violet-500" />
-                Featured Spotlight
+              <h3 className="clash-title-shadow flex items-center gap-2 font-clash text-xl tracking-wide text-[#fef9ec] dark:text-amber-100">
+                <Sparkles className="h-5 w-5 text-amber-300" />
+                Featured Village Structures
               </h3>
-              <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+              <span className="rounded-full border border-black/15 bg-[#f8eed7]/90 px-3 py-1 font-mono text-xs font-semibold text-[#4a2b13] dark:border-white/10 dark:bg-[#1b1612]/90 dark:text-amber-200">
                 {featuredRepos.length} highlighted · all {baseRepos.length} discoverable below
               </span>
             </div>
@@ -235,12 +222,12 @@ export function ProjectsDashboard() {
           </div>
         )}
 
-        {/* Controls Bar: Search, Language, Sort, Fork Toggle, Show All */}
-        <div className="mt-12 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5 dark:border-white/[0.08] dark:bg-[#111114]">
+        {/* Controls Bar: Search, Language, Sort, Fork Toggle */}
+        <div className="village-panel mt-10 rounded-3xl p-4 sm:p-5">
           <div className="grid gap-3 md:grid-cols-12">
             {/* Search Input */}
             <div className="relative min-w-0 md:col-span-5">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7a4620] dark:text-amber-400" />
               <input
                 type="text"
                 value={searchQuery}
@@ -250,14 +237,14 @@ export function ProjectsDashboard() {
                 }}
                 placeholder="Search repositories, stacks, topics, READMEs..."
                 aria-label="Search repositories"
-                className="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2.5 pl-10 pr-9 text-sm text-zinc-900 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-white/[0.08] dark:bg-[#09090B] dark:text-zinc-100"
+                className="w-full rounded-xl border-2 border-[#8a572c]/40 bg-white/90 py-2.5 pl-10 pr-9 text-sm font-medium text-[#2a1a0d] outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-400/30 dark:border-amber-600/35 dark:bg-black/40 dark:text-amber-50"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7a4620] hover:text-[#2a1a0d] dark:text-amber-300"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -273,7 +260,7 @@ export function ProjectsDashboard() {
                   setVisibleCount(PAGE_SIZE);
                 }}
                 aria-label="Filter by programming language"
-                className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-white/[0.08] dark:bg-[#09090B] dark:text-zinc-100"
+                className="w-full rounded-xl border-2 border-[#8a572c]/40 bg-white/90 px-3.5 py-2.5 text-sm font-semibold text-[#2a1a0d] outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-400/30 dark:border-amber-600/35 dark:bg-[#14100d] dark:text-amber-50"
               >
                 <option value="All">All Languages ({baseRepos.length})</option>
                 {availableLanguages.map(({ lang, count }) => (
@@ -290,7 +277,7 @@ export function ProjectsDashboard() {
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
                 aria-label="Sort repositories"
-                className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-white/[0.08] dark:bg-[#09090B] dark:text-zinc-100"
+                className="w-full rounded-xl border-2 border-[#8a572c]/40 bg-white/90 px-3.5 py-2.5 text-sm font-semibold text-[#2a1a0d] outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-400/30 dark:border-amber-600/35 dark:bg-[#14100d] dark:text-amber-50"
               >
                 <option value="updated">Recently Updated</option>
                 <option value="stars">Most Stars</option>
@@ -300,7 +287,7 @@ export function ProjectsDashboard() {
 
             {/* Forks Toggle */}
             <div className="flex min-w-0 items-center justify-between gap-2 md:col-span-2 md:justify-end">
-              <label className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-xs font-medium text-zinc-700 select-none md:w-auto dark:border-white/[0.08] dark:bg-[#09090B] dark:text-zinc-300">
+              <label className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-[#8a572c]/40 bg-white/90 px-3 py-2.5 text-xs font-bold text-[#3b2311] select-none md:w-auto dark:border-amber-600/35 dark:bg-black/40 dark:text-amber-100">
                 <input
                   type="checkbox"
                   checked={includeForks}
@@ -308,7 +295,7 @@ export function ProjectsDashboard() {
                     setIncludeForks(e.target.checked);
                     setVisibleCount(PAGE_SIZE);
                   }}
-                  className="h-3.5 w-3.5 accent-violet-600"
+                  className="h-3.5 w-3.5 accent-amber-600"
                 />
                 Include Forks
               </label>
@@ -316,8 +303,8 @@ export function ProjectsDashboard() {
           </div>
 
           {/* Category Filter Pills */}
-          <div className="mt-4 flex items-center gap-2 overflow-x-auto border-t border-zinc-200/70 pt-4 pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0 dark:border-white/[0.06]">
-            <span className="mr-1 inline-flex shrink-0 items-center gap-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          <div className="mt-4 flex items-center gap-2 overflow-x-auto border-t-2 border-[#8a572c]/20 pt-4 pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0 dark:border-amber-500/15">
+            <span className="mr-1 inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[#6b4b2e] dark:text-amber-300">
               <Filter className="h-3.5 w-3.5" />
               Categories:
             </span>
@@ -328,10 +315,10 @@ export function ProjectsDashboard() {
                 setSelectedCategory('All');
                 setVisibleCount(PAGE_SIZE);
               }}
-              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+              className={`shrink-0 rounded-full border-2 px-3 py-1 text-xs font-bold transition ${
                 selectedCategory === 'All'
-                  ? 'bg-violet-600 text-white shadow-sm shadow-violet-600/25'
-                  : 'border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-violet-500/40 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-300'
+                  ? 'border-[#8a4d09] bg-amber-400 text-[#2a1a0d] shadow'
+                  : 'border-[#8a572c]/30 bg-white/75 text-[#4a2b13] hover:border-amber-500 dark:border-amber-600/30 dark:bg-black/30 dark:text-amber-100'
               }`}
             >
               All ({baseRepos.length})
@@ -350,10 +337,10 @@ export function ProjectsDashboard() {
                     setSelectedCategory(category);
                     setVisibleCount(PAGE_SIZE);
                   }}
-                  className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                  className={`shrink-0 rounded-full border-2 px-3 py-1 text-xs font-bold transition ${
                     active
-                      ? 'bg-violet-600 text-white shadow-sm shadow-violet-600/25'
-                      : 'border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-violet-500/40 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-300'
+                      ? 'border-[#8a4d09] bg-amber-400 text-[#2a1a0d] shadow'
+                      : 'border-[#8a572c]/30 bg-white/75 text-[#4a2b13] hover:border-amber-500 dark:border-amber-600/30 dark:bg-black/30 dark:text-amber-100'
                   }`}
                 >
                   {category} ({count})
@@ -365,16 +352,9 @@ export function ProjectsDashboard() {
 
         {/* Result Count & Show All Toggle */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            Showing{' '}
-            <span className="font-semibold text-zinc-950 dark:text-zinc-100">
-              {displayedRepos.length}
-            </span>{' '}
-            of{' '}
-            <span className="font-semibold text-zinc-950 dark:text-zinc-100">
-              {filteredAndSortedRepos.length}
-            </span>{' '}
-            repositories
+          <p className="rounded-full border border-black/15 bg-[#f8eed7]/90 px-3.5 py-1 text-xs font-semibold text-[#3b2311] shadow-sm dark:border-white/10 dark:bg-[#1b1612]/90 dark:text-amber-100">
+            Showing <span className="font-bold">{displayedRepos.length}</span> of{' '}
+            <span className="font-bold">{filteredAndSortedRepos.length}</span> repositories
           </p>
 
           <div className="flex items-center gap-2">
@@ -382,7 +362,7 @@ export function ProjectsDashboard() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-600 transition hover:border-violet-500/40 hover:text-violet-600 dark:border-white/[0.08] dark:text-zinc-300 dark:hover:text-violet-400"
+                className={getGameButtonClass('stone', 'px-3.5 py-1.5 text-xs')}
               >
                 Reset Filters
               </button>
@@ -392,7 +372,7 @@ export function ProjectsDashboard() {
               <button
                 type="button"
                 onClick={() => setShowAll((prev) => !prev)}
-                className="rounded-lg border border-violet-500/30 bg-violet-500/10 px-3 py-1.5 text-xs font-semibold text-violet-700 transition hover:bg-violet-500/20 dark:text-violet-300"
+                className={getGameButtonClass('gold', 'px-3.5 py-1.5 text-xs')}
               >
                 {showAll
                   ? 'Paginate View'
@@ -408,32 +388,32 @@ export function ProjectsDashboard() {
             {Array.from({ length: 6 }).map((_, idx) => (
               <div
                 key={idx}
-                className="h-72 animate-pulse rounded-2xl border border-zinc-200 bg-white p-5 dark:border-white/[0.08] dark:bg-[#111114]"
+                className="stone-panel h-72 animate-pulse rounded-3xl p-5"
               >
-                <div className="h-5 w-2/5 rounded bg-zinc-200 dark:bg-white/[0.06]" />
-                <div className="mt-4 h-4 w-full rounded bg-zinc-200 dark:bg-white/[0.06]" />
-                <div className="mt-2 h-4 w-4/5 rounded bg-zinc-200 dark:bg-white/[0.06]" />
+                <div className="h-5 w-2/5 rounded bg-slate-300/70 dark:bg-white/[0.08]" />
+                <div className="mt-4 h-4 w-full rounded bg-slate-300/70 dark:bg-white/[0.08]" />
+                <div className="mt-2 h-4 w-4/5 rounded bg-slate-300/70 dark:bg-white/[0.08]" />
                 <div className="mt-8 flex gap-2">
-                  <div className="h-6 w-16 rounded bg-zinc-200 dark:bg-white/[0.06]" />
-                  <div className="h-6 w-20 rounded bg-zinc-200 dark:bg-white/[0.06]" />
+                  <div className="h-6 w-16 rounded bg-slate-300/70 dark:bg-white/[0.08]" />
+                  <div className="h-6 w-20 rounded bg-slate-300/70 dark:bg-white/[0.08]" />
                 </div>
               </div>
             ))}
           </div>
         ) : displayedRepos.length === 0 ? (
-          <div className="mt-8 flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 bg-white/60 px-6 py-16 text-center dark:border-white/[0.12] dark:bg-[#111114]/60">
-            <FolderOpen className="h-10 w-10 text-zinc-400" />
-            <h3 className="mt-4 font-display text-lg font-semibold text-zinc-950 dark:text-zinc-50">
+          <div className="village-panel mt-8 flex flex-col items-center justify-center rounded-3xl px-6 py-16 text-center">
+            <FolderOpen className="h-10 w-10 text-[#8a4d09] dark:text-amber-400" />
+            <h3 className="mt-4 font-display text-lg font-bold text-[#2a1a0d] dark:text-amber-50">
               No repositories match your filters
             </h3>
-            <p className="mt-1 max-w-md text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="mt-1 max-w-md text-sm text-[#5c432c] dark:text-[#c8b69b]">
               Try clearing the search query, switching category filters, or enabling forks.
             </p>
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-5 rounded-xl bg-violet-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-violet-500"
+                className={getGameButtonClass('gold', 'mt-5 px-5 py-2 text-xs')}
               >
                 Reset All Filters
               </button>
@@ -452,7 +432,7 @@ export function ProjectsDashboard() {
                 <button
                   type="button"
                   onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                  className="rounded-xl border border-zinc-300 bg-white px-6 py-2.5 text-sm font-semibold text-zinc-900 transition hover:border-violet-500/50 hover:text-violet-600 dark:border-white/[0.12] dark:bg-[#111114] dark:text-zinc-100 dark:hover:text-violet-400"
+                  className={getGameButtonClass('gold', 'px-6 py-2.5 text-sm')}
                 >
                   Load More ({filteredAndSortedRepos.length - visibleCount} remaining)
                 </button>
@@ -464,4 +444,3 @@ export function ProjectsDashboard() {
     </section>
   );
 }
-
